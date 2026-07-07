@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vesper & Co. | Contact Us & Customer Support</title>
+    <meta name="description" content="Get in touch with the Vesper & Co. customer support team. Reach us via email, phone, or submit our contact form for assistance with orders, returns, or care.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FAF8F5',
+                            100: '#F5EFE6',
+                            200: '#EAE1D4',
+                            300: '#DFD3C3',
+                        },
+                        gold: {
+                            100: '#F9F5EB',
+                            200: '#F4ECE1',
+                            500: '#D4AF37',
+                            600: '#C5A880',
+                            700: '#A98E65',
+                        },
+                        obsidian: {
+                            50: '#F6F6F6',
+                            100: '#E7E7E7',
+                            800: '#2A2A2A',
+                            900: '#1A1A1A',
+                            950: '#111111',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Manrope"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <style>
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-cream-50 text-obsidian-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- Announcement Bar -->
+    <div class="bg-obsidian-950 text-cream-100 text-xs font-semibold py-2 px-4 text-center tracking-widest uppercase">
+        ✨ Free Standard Shipping on All Orders Above ₹999
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-cream-50/80 backdrop-blur-md border-b border-cream-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-obsidian-900 focus:outline-none p-2" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <div class="flex-shrink-0">
+                <a href="index.html" class="font-serif text-2xl sm:text-3xl font-medium tracking-[0.25em] text-obsidian-950 hover:text-gold-700 transition">
+                    VESPER & CO.
+                </a>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex space-x-8 font-semibold text-xs tracking-wider uppercase">
+                <a href="index.html" class="text-obsidian-900 hover:text-gold-700 transition pb-1">Home</a>
+                <a href="shop.html" class="text-obsidian-900 hover:text-gold-700 transition pb-1">Shop</a>
+                <a href="shop.html?category=minimal" class="text-obsidian-900 hover:text-gold-700 transition pb-1">Collections</a>
+                <a href="shop.html?tag=new" class="text-obsidian-900 hover:text-gold-700 transition pb-1">New Arrivals</a>
+                <a href="about.html" class="text-obsidian-900 hover:text-gold-700 transition pb-1">Our Story</a>
+                <a href="contact.html" class="text-gold-700 border-b border-gold-500 pb-1 font-bold">Contact</a>
+            </nav>
+
+            <!-- Header Utilities -->
+            <div class="flex items-center space-x-4 text-obsidian-950">
+                <a href="shop.html" class="hover:text-gold-600 transition p-2" aria-label="Search Catalog"><i class="fa-solid fa-magnifying-glass text-lg"></i></a>
+                <a href="contact.html" class="hidden sm:inline-block hover:text-gold-600 transition p-2" aria-label="Store Location"><i class="fa-solid fa-location-dot text-lg"></i></a>
+                <button id="cart-btn" class="relative hover:text-gold-600 transition p-2" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-gold-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Sidebar Menu -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none" aria-modal="true" role="dialog">
+        <div id="drawer-backdrop" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+        <div class="absolute inset-y-0 left-0 max-w-full flex pr-10">
+            <div id="drawer-panel" class="w-screen max-w-xs bg-cream-50 pointer-events-auto transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+                <div class="flex items-center justify-between px-6 py-5 border-b border-cream-200">
+                    <h2 class="font-serif text-xl tracking-wider text-obsidian-950 font-bold">VESPER & CO.</h2>
+                    <button id="drawer-close" class="text-obsidian-900 p-2" aria-label="Close menu">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="flex-1 px-6 py-8 space-y-6 overflow-y-auto">
+                    <nav class="flex flex-col space-y-4 font-semibold text-sm tracking-widest uppercase">
+                        <a href="index.html" class="text-obsidian-900 hover:text-gold-700 transition shrink-0">Home</a>
+                        <a href="shop.html" class="text-obsidian-900 hover:text-gold-700 transition shrink-0">Shop All</a>
+                        <a href="shop.html?category=minimal" class="text-obsidian-900 hover:text-gold-700 transition shrink-0">Collections</a>
+                        <a href="shop.html?tag=new" class="text-obsidian-900 hover:text-gold-700 transition shrink-0">New Arrivals</a>
+                        <a href="about.html" class="text-obsidian-900 hover:text-gold-700 transition shrink-0">Our Story</a>
+                        <a href="contact.html" class="text-gold-700 font-bold shrink-0">Contact Us</a>
+                    </nav>
+                </div>
+                <div class="border-t border-cream-200 p-6 bg-cream-100">
+                    <div class="flex gap-4 items-center justify-center text-obsidian-800">
+                        <a href="#" class="hover:text-gold-600 transition text-lg"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-gold-600 transition text-lg"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="#" class="hover:text-gold-600 transition text-lg"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Banner -->
+    <section class="relative bg-cover bg-center min-h-[30vh] flex items-center justify-center px-4 py-16" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('assets/images/hero.png');">
+        <div class="max-w-3xl text-center text-white">
+            <span class="text-gold-500 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] block mb-3">Customer Care</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-light tracking-wide mb-4">Connect with Vesper & Co.</h1>
+            <p class="font-light text-xs sm:text-sm max-w-lg mx-auto text-cream-100/90 leading-relaxed font-sans">
+                Our support team is here to assist with orders, sizing inquiries, return requests, or custom styling advice.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Grid Pane -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            
+            <!-- Left Info Pane (Col 5) -->
+            <div class="reveal-element lg:col-span-5 space-y-10">
+                <div>
+                    <span class="text-gold-700 text-xs font-semibold uppercase tracking-widest block mb-2">Office Headquarters</span>
+                    <h2 class="font-serif text-3xl font-light text-obsidian-950 leading-tight">We Love to Hear from You</h2>
+                    <div class="w-12 h-[1px] bg-gold-600 mt-4 mb-6"></div>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Whether you are shopping for a special anniversary gift, seeking jewelry care instructions, or checking your parcel status, we are here for you.
+                    </p>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="space-y-6">
+                    <!-- Unit 1 -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-200 text-gold-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-dot text-sm"></i>
+                        </div>
+                        <div class="text-xs">
+                            <h4 class="font-bold text-obsidian-950 uppercase tracking-widest mb-1">Our Atelier Location</h4>
+                            <p class="text-gray-500">Suite 405, Luxury Design Quarter</p>
+                            <p class="text-gray-500">Bandra Kurla Complex, Mumbai, MH - 400051</p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2 -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-200 text-gold-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-envelope text-sm"></i>
+                        </div>
+                        <div class="text-xs">
+                            <h4 class="font-bold text-obsidian-950 uppercase tracking-widest mb-1">Online Support Address</h4>
+                            <p class="text-gray-500">General Questions: <a href="mailto:support@vesperco.com" class="hover:text-gold-600 font-bold transition">support@vesperco.com</a></p>
+                            <p class="text-gray-500">Press & Media: <a href="mailto:press@vesperco.com" class="hover:text-gold-600 font-bold transition">press@vesperco.com</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3 -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-200 text-gold-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </div>
+                        <div class="text-xs">
+                            <h4 class="font-bold text-obsidian-950 uppercase tracking-widest mb-1">Direct Helpline</h4>
+                            <p class="text-gray-500">Customer Helpline: <a href="tel:+919876543210" class="hover:text-gold-600 font-bold transition">+91 98765 43210</a></p>
+                            <p class="text-gray-500">WhatsApp Messaging: <a href="https://wa.me/919876543210" class="hover:text-gold-600 font-bold transition">+91 98765 43210</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4 -->
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold-200 text-gold-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-clock text-sm"></i>
+                        </div>
+                        <div class="text-xs">
+                            <h4 class="font-bold text-obsidian-950 uppercase tracking-widest mb-1">Aelier Working Hours</h4>
+                            <p class="text-gray-500 font-semibold text-obsidian-950">Monday to Saturday: 10:00 AM – 7:00 PM IST</p>
+                            <p class="text-gray-400">Atelier is closed on Sundays and national public holidays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form Overlay (Col 7) -->
+            <div class="reveal-element lg:col-span-7 bg-white border border-cream-200 p-8 sm:p-12 shadow-sm relative">
+                
+                <!-- Loading State overlay -->
+                <div id="form-loader" class="absolute inset-0 bg-white/95 flex flex-col items-center justify-center z-15 hidden transition-opacity duration-300">
+                    <i class="fa-solid fa-circle-notch text-4xl text-gold-600 animate-spin mb-4"></i>
+                    <p class="font-serif text-lg font-bold text-obsidian-950">Submitting message...</p>
+                    <p class="text-xs text-gray-400">Verifying secure transport handshake...</p>
+                </div>
+
+                <!-- Success Confirmation overlay -->
+                <div id="form-success" class="absolute inset-0 bg-white flex flex-col items-center justify-center text-center p-8 z-15 hidden transition-opacity duration-300">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-obsidian-950 mb-2">Message Sent Successfully!</h3>
+                    <p class="text-gray-500 text-xs max-w-sm mx-auto mb-8">
+                        Thank you for reaching out to Vesper & Co. A customer care representative will review your message and reply via email within 24 business hours.
+                    </p>
+                    <button onclick="resetContactForm()" class="bg-obsidian-950 text-white font-semibold text-xs tracking-wider uppercase py-4 px-8 hover:bg-gold-600 transition duration-300">
+                        Send Another Message
+                    </button>
+                </div>
+
+                <form id="contact-form" onsubmit="submitForm(event)" class="space-y-6" novalidate>
+                    <h3 class="font-serif text-2xl font-semibold text-obsidian-950 mb-2">Write a Message</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div class="flex flex-col">
+                            <label for="contact-name" class="text-[10px] font-bold uppercase tracking-wider text-obsidian-950 mb-1.5">Full Name *</label>
+                            <input type="text" id="contact-name" name="name" placeholder="John Doe" class="bg-cream-50 border border-cream-300 text-obsidian-900 py-3.5 px-4 focus:outline-none focus:border-gold-500 focus:bg-white text-xs transition">
+                            <span id="error-name" class="text-[10px] text-red-600 font-semibold mt-1 hidden"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Please specify your full name.</span>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="flex flex-col">
+                            <label for="contact-email" class="text-[10px] font-bold uppercase tracking-wider text-obsidian-950 mb-1.5">Email Address *</label>
+                            <input type="email" id="contact-email" name="email" placeholder="john.doe@example.com" class="bg-cream-50 border border-cream-300 text-obsidian-900 py-3.5 px-4 focus:outline-none focus:border-gold-500 focus:bg-white text-xs transition">
+                            <span id="error-email" class="text-[10px] text-red-600 font-semibold mt-1 hidden"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Please specify a valid email address.</span>
+                        </div>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="flex flex-col">
+                        <label for="contact-subject" class="text-[10px] font-bold uppercase tracking-wider text-obsidian-950 mb-1.5">Subject Message *</label>
+                        <select id="contact-subject" name="subject" class="bg-cream-50 border border-cream-300 text-obsidian-900 py-3.5 px-4 focus:outline-none focus:border-gold-500 focus:bg-white text-xs transition">
+                            <option value="">Choose inquiry subject...</option>
+                            <option value="order">Order Status Tracking</option>
+                            <option value="returns">Exchange & Return Request</option>
+                            <option value="custom">Sizing & Material Advice</option>
+                            <option value="partnership">Atelier Workshop Partnerships</option>
+                        </select>
+                        <span id="error-subject" class="text-[10px] text-red-600 font-semibold mt-1 hidden"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Please choose a subject category.</span>
+                    </div>
+
+                    <!-- Message Body -->
+                    <div class="flex flex-col">
+                        <label for="contact-message" class="text-[10px] font-bold uppercase tracking-wider text-obsidian-950 mb-1.5">Your Message *</label>
+                        <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." class="bg-cream-50 border border-cream-300 text-obsidian-900 py-3.5 px-4 focus:outline-none focus:border-gold-500 focus:bg-white text-xs transition resize-none"></textarea>
+                        <span id="error-message" class="text-[10px] text-red-600 font-semibold mt-1 hidden"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Message body must be at least 10 characters long.</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-obsidian-950 hover:bg-gold-600 text-white font-semibold text-xs tracking-wider uppercase py-4 transition-all duration-300">
+                        Submit Message
+                    </button>
+                </form>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer Slider Overlay -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none hidden" aria-modal="true" role="dialog">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/50 transition-opacity duration-300 pointer-events-none opacity-0"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div id="cart-panel" class="w-screen max-w-md bg-white pointer-events-auto transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+                <!-- Header -->
+                <div class="flex items-center justify-between px-6 py-5 border-b border-cream-205">
+                    <h3 class="font-serif text-xl text-obsidian-950 font-bold">Shopping Bag (<span id="cart-drawer-count">0</span>)</h3>
+                    <button id="cart-close" class="text-obsidian-900 p-2" aria-label="Close cart">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Items list -->
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+                    <div id="cart-empty-msg" class="text-center text-gray-500 py-12 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping text-4xl text-cream-300 mb-4 animate-bounce"></i>
+                        <p class="font-serif text-lg text-obsidian-950 font-bold mb-1">Your bag is currently empty.</p>
+                        <p class="text-xs font-medium">Select pieces to add them here.</p>
+                    </div>
+                </div>
+                
+                <!-- Calculations -->
+                <div class="border-t border-cream-200 p-6 bg-cream-50 space-y-4">
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>Standard delivery</span>
+                        <span id="shipping-value" class="font-bold text-obsidian-950">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-obsidian-950 pt-2 border-t border-cream-200">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400">Shipping, customs fees, and local taxes calculated during checkout.</p>
+                    <button onclick="checkoutMock()" class="w-full bg-obsidian-950 hover:bg-gold-600 text-white font-semibold text-xs tracking-wider uppercase py-4 text-center block transition-all duration-300">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 text-white pt-20 border-t border-gold-600/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 pb-16">
+            <div class="lg:col-span-2">
+                <span class="font-serif text-2xl font-bold tracking-[0.2em] text-white">VESPER & CO.</span>
+                <p class="text-gray-400 text-xs leading-relaxed mt-4 mb-6 max-w-sm">
+                    Luxury minimalist accessories thoughtfully crafted to last. Elevate your everyday silhouettes through modern design aesthetics and high ethical values.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-800 hover:border-gold-600 flex items-center justify-center hover:text-gold-500 transition text-sm"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-800 hover:border-gold-600 flex items-center justify-center hover:text-gold-500 transition text-sm"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-800 hover:border-gold-600 flex items-center justify-center hover:text-gold-500 transition text-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gray-800 hover:border-gold-600 flex items-center justify-center hover:text-gold-500 transition text-sm"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-widest text-gold-500 mb-6">Shop</h4>
+                <ul class="space-y-3 text-xs text-gray-400">
+                    <li><a href="shop.html?category=necklaces" class="hover:text-gold-500 transition">Necklaces</a></li>
+                    <li><a href="shop.html?category=bracelets" class="hover:text-gold-500 transition">Bracelets</a></li>
+                    <li><a href="shop.html?category=rings" class="hover:text-gold-500 transition">Rings</a></li>
+                    <li><a href="shop.html?category=earrings" class="hover:text-gold-500 transition">Earrings</a></li>
+                    <li><a href="shop.html?category=chains" class="hover:text-gold-500 transition">Chains</a></li>
+                    <li><a href="shop.html?tag=new" class="hover:text-gold-500 transition">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-widest text-gold-500 mb-6">Information</h4>
+                <ul class="space-y-3 text-xs text-gray-400">
+                    <li><a href="index.html" class="hover:text-gold-500 transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-gold-500 transition">Our Story</a></li>
+                    <li><a href="contact.html" class="hover:text-gold-500 transition">Contact Us</a></li>
+                    <li><a href="about.html#sustainability" class="hover:text-gold-500 transition">Sustainability</a></li>
+                    <li><a href="about.html#care" class="hover:text-gold-500 transition">Jewelry Care</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-widest text-gold-500 mb-6">Connect</h4>
+                <ul class="space-y-4 text-xs text-gray-400">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-envelope mt-0.5 text-gold-500"></i>
+                        <span>support@vesperco.com</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-phone mt-0.5 text-gold-500"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-clock mt-0.5 text-gold-500"></i>
+                        <span>Mon – Sat: 10AM – 7PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-900 bg-obsidian-950 text-gray-500 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs tracking-wider">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span>© 2026 Vesper & Co. All Rights Reserved.</span>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-white transition">Returns Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Javascript File -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
